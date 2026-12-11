@@ -1,0 +1,13 @@
+{
+  "id": "r1-client-acceptance-1529",
+  "source": "a7bd92b6cd3b6911e3cde013dbcbc0ffe431b81c",
+  "files": [
+    {
+      "name": "unicode.txt",
+      "size": 29,
+      "sha256": "9eb4124e5ef8e1b77f95a1c22254f1b1c3822425838cc8a8f75af46b943b1e06"
+    }
+  ],
+  "version": 2,
+  "input_id": "r1-20261211-1425"
+}
