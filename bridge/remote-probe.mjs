@@ -1,0 +1,7 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import path from 'node:path';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const id=process.env.BRIDGE_JOB; if(!/^[a-z0-9-]{1,60}$/.test(id||''))throw Error('job ID');
+const m=JSON.parse(fs.readFileSync('bridge/jobs/'+id+'/manifest.json'));if(m.id!==id||!/^[a-f0-9]{40}$/.test(m.source))throw Error('manifest');
+const out='bridge/results/'+id; if(fs.existsSync(out))throw Error('duplicate');fs.mkdirSync(out,{recursive:true});
+const rows=[];for(const f of m.files){if(!/^[a-zA-Z0-9_.-]+$/.test(f.name)||f.name==='.'||f.name==='..')throw Error('path');const b=execFileSync('git',['show',m.source+':bridge/input/'+id+'/'+f.name],{maxBuffer:2*1024*1024});if(b.length!==f.size||hash(b)!==f.sha256)throw Error('integrity');const result=Buffer.from(b);result[0]^=255;fs.writeFileSync(path.join(out,f.name),result,{flag:'wx'});rows.push({name:f.name,size:b.length,input_sha256:hash(b),output_sha256:hash(result)});}
+const receipt={id,source:m.source,node:process.version,run:process.env.GITHUB_RUN_ID,exit_code:0,files:rows};fs.writeFileSync(out+'/receipt.json',JSON.stringify(receipt,null,2));console.log(JSON.stringify(receipt));
