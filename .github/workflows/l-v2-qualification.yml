@@ -1,0 +1,28 @@
+name: L v2 qualification
+on:
+  push:
+    paths:
+      - '.github/workflows/l-v2-qualification.yml'
+      - 'runtime/orch-007/l-v2/**'
+permissions:
+  contents: read
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Run exact golden harness
+        run: |
+          set -o pipefail
+          node --version
+          node runtime/orch-007/l-v2/golden.cjs "$RUNNER_TEMP/l-v2-evidence.json" | tee "$RUNNER_TEMP/l-v2-stdout.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l-v2-evidence
+          path: |
+            ${{ runner.temp }}/l-v2-evidence.json
+            ${{ runner.temp }}/l-v2-stdout.json
