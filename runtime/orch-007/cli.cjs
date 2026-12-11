@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),readline=require('node:readline'),{runner,hash}=require('./runner.cjs');
+const config=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+if(process.version!=='v22.16.0')throw Error('runtime mismatch');
+if(config.runner_sha256!==hash(fs.readFileSync(require.resolve('./runner.cjs'))))throw Error('runner mismatch');
+if(!/^[a-f0-9]{64}$/.test(config.expected_source_hash??''))throw Error('source pin required');
+if(hash('abc')!=='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')throw Error('hash mismatch');
+const start=process.hrtime.bigint();if(process.hrtime.bigint()<start)throw Error('clock regression');
+const r=runner(config);const rl=readline.createInterface({input:process.stdin,crlfDelay:Infinity});
+rl.on('line',line=>{try{const {op,args}=JSON.parse(line);const result=op==='summary'?r.summary():r.op(op,args);console.log(JSON.stringify(result))}catch(e){console.log(JSON.stringify({protocol_error:e.message}))}});
