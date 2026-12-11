@@ -1,0 +1,33 @@
+{
+  "id": "r1-20261211-1425",
+  "source": "a7bd92b6cd3b6911e3cde013dbcbc0ffe431b81c",
+  "node": "v24.22.3",
+  "run": "48792192954",
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "1024.bin",
+      "size": 1024,
+      "input_sha256": "56e147db975bb990f6551ba56b4a631a692419d75cc2c12c83c65203bdd9240c",
+      "output_sha256": "38e07dc8493b50875b63296625aead1508e0d80705f7977bdad787c279e595c2"
+    },
+    {
+      "name": "102400.bin",
+      "size": 102400,
+      "input_sha256": "b7f6978dea2d55894d24f0e866501c135c5d533af63af97df0938a5c459c5b6c",
+      "output_sha256": "2e124fe3e9836dc4d8c7fbbda6dbb5b8cded576ed02982a102ac9029a8e8efa7"
+    },
+    {
+      "name": "1048576.bin",
+      "size": 1048576,
+      "input_sha256": "042d84d3772b8cc9080a8f388c428c11d88f8566e5a38fda322fc8ea33492cfc",
+      "output_sha256": "cee7e57a77910a88f00ae07cc1e4759726b45cfbb7dda42a6ac9fcaf5496ccc9"
+    },
+    {
+      "name": "unicode.txt",
+      "size": 29,
+      "input_sha256": "9eb4124e5ef8e1b77f95a1c22254f1b1c3822425838cc8a8f75af46b943b1e06",
+      "output_sha256": "41886bf3402fa3b09f94bf5b2d89386ecd5ae7bc69b3fbfc2b84a75121de00d2"
+    }
+  ]
+}
