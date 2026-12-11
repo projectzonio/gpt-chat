@@ -1,0 +1,31 @@
+name: G pinned Node runtime artifact
+on:
+  push:
+    paths:
+      - '.github/workflows/g-node-runtime-artifact.yml'
+permissions:
+  contents: read
+jobs:
+  export-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Export pinned hosted Node binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.22.3
+          test "$(node -p 'process.platform + "/" + process.arch')" = linux/x64
+          mkdir -p "$RUNNER_TEMP/g-node-runtime"
+          cp -- "$(node -p 'process.execPath')" "$RUNNER_TEMP/g-node-runtime/node"
+          cd "$RUNNER_TEMP/g-node-runtime"
+          ./node --version | tee version.txt
+          sha256sum node | tee SHA256SUMS
+          ldd node | tee ldd.txt
+          printf '%s\n' "$GITHUB_SHA" > source-commit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g-node-24-22-3-linux-x64
+          path: ${{ runner.temp }}/g-node-runtime/
+          if-no-files-found: error
+          retention-days: 7
