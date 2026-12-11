@@ -1,0 +1,115 @@
+{
+  "id": "r1-client-acceptance-1529",
+  "source": "a7bd92b6cd3b6911e3cde013dbcbc0ffe431b81c",
+  "runner_commit": "70778cb43c3b4fa2efcbb0f031fe077f4490965b",
+  "node": "v24.22.3",
+  "run": "48803318993",
+  "attempt": "1",
+  "exit_code": 0,
+  "regression": {
+    "golden_summary": {
+      "count": 15,
+      "bytes": 300,
+      "memory_bytes": 2,
+      "navigation_calls": 8,
+      "navigation_bytes": 45,
+      "unique_paths": [
+        "a.txt",
+        "hang.cjs",
+        "test.cjs"
+      ],
+      "source_hash": "50eb93d949e4b7d26d9105ee95a28c74c37d9ce5f012c4f6baa24d6b66a3e890",
+      "digest": "4fa50bf96283722354c280954bfd16bcb8e0c600bec3663a8ccc6beaf37159f3",
+      "task_wall_ns": "204821262",
+      "finished": true
+    },
+    "cli_summary": {
+      "count": 3,
+      "bytes": 17,
+      "memory_bytes": 0,
+      "navigation_calls": 1,
+      "navigation_bytes": 4,
+      "unique_paths": [
+        "a.txt"
+      ],
+      "source_hash": "2dc0448aaec71e0500729f8d102db669f44356aa92ff9c3329bbe28a25117634",
+      "digest": "02ae6bb4f9c6721a09a030ebe3e26a1b4349a5e58d24b7b39d8cf578002e1e1d",
+      "task_wall_ns": "189792",
+      "finished": true
+    },
+    "wrong_runner_rejected": true
+  },
+  "files": [
+    {
+      "name": "unicode.txt",
+      "input_size": 29,
+      "output_size": 40,
+      "input_sha256": "9eb4124e5ef8e1b77f95a1c22254f1b1c3822425838cc8a8f75af46b943b1e06",
+      "output_sha256": "9e1de27a8cd76b82d91467af0e8eb4bafb5b712315e78712e38d80c7377c3646"
+    }
+  ],
+  "runner": {
+    "count": 6,
+    "bytes": 110,
+    "memory_bytes": 0,
+    "navigation_calls": 2,
+    "navigation_bytes": 14,
+    "unique_paths": [
+      "a.txt",
+      "test.cjs"
+    ],
+    "source_hash": "b6eab364736ddb9aaf4248a2de41773131ae3c20905f87396250be7e9ab6ae43",
+    "digest": "ddb311fb2736ff3f148408deb3f0fa5b79cb832ac02bf71e87a3b45633c2c7ff",
+    "task_wall_ns": "24577388",
+    "finished": true
+  },
+  "operations": [
+    {
+      "op": "init",
+      "exit": 0,
+      "output_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+      "returned_utf8_bytes": 5,
+      "subprocess": null
+    },
+    {
+      "op": "search",
+      "exit": 0,
+      "output_sha256": "64b31b7975a5e67bc1de49a663cc0e167c4341442e2eba8616fc040e98d878f3",
+      "returned_utf8_bytes": 11,
+      "subprocess": null
+    },
+    {
+      "op": "read",
+      "exit": 0,
+      "output_sha256": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
+      "returned_utf8_bytes": 3,
+      "subprocess": null
+    },
+    {
+      "op": "patch",
+      "exit": 0,
+      "output_sha256": "d7017ebcd65455e76e953d5b42fa96c3df28c7c3b616c7f069ed930fb4fae5fd",
+      "returned_utf8_bytes": 7,
+      "subprocess": null
+    },
+    {
+      "op": "test",
+      "exit": 0,
+      "output_sha256": "0c02e2ec767b1fc726da5cad84fd338a42edf40319f4e19ed5d7f81e7132687a",
+      "returned_utf8_bytes": 76,
+      "subprocess": {
+        "status": 0,
+        "signal": null,
+        "error": null
+      }
+    },
+    {
+      "op": "finish",
+      "exit": 0,
+      "output_sha256": "05343e9845302eb730fa9d18ac7b28d5e509893daf1eb76ede8d6e82d47b2da9",
+      "returned_utf8_bytes": 8,
+      "subprocess": null
+    }
+  ],
+  "patched_sha256": "d5bc990fcbfb50b875714090772b374c94fb3694341ed814c504199e9316026e"
+}
