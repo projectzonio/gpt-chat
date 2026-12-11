@@ -1,12 +1,12 @@
 {
   "repository": "projectzonio/gpt-chat",
-  "commit": "f6410573accad3329c39e1d4c36b51f86721a626",
+  "commit": "70778cb43c3b4fa2efcbb0f031fe077f4490965b",
   "files": [
     {
       "path": "runtime/orch-007/cli.cjs",
       "size": 986,
-      "git_blob": "1bef9fce235d710a6ff3868dad6b4bf679e58bc2",
-      "sha256": "97279883c2e607d0057f408d4f9b05d396dcbed852b2d84ad42cc0d324a630c1"
+      "git_blob": "cb8f4f4dd1354231c6e3a869ee6fac9244a11029",
+      "sha256": "967a1cb8b1164ea8925505d01fe7689ddd70888e91e2b4177e82228c7d726f3a"
     },
     {
       "path": "runtime/orch-007/preflight.cjs",
