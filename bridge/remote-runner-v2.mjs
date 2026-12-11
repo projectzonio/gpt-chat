@@ -10,7 +10,7 @@ const id=process.env.BRIDGE_JOB;
 assert.match(id||'',/^[a-z0-9-]{1,60}$/);
 const base=resolve('bridge/v2/jobs',id);
 const manifest=JSON.parse(await fs.readFile(join(base,'manifest.json'),'utf8'));
-assert.equal(manifest.id,id);assert.match(manifest.source,/^[a-f0-9]{40}$/);assert.equal(manifest.version,2);
+assert.equal(manifest.id,id);assert.match(manifest.source,/^[a-f0-9]{40}$/);assert.equal(manifest.version,2);assert.match(manifest.input_id,/^[a-z0-9-]{1,60}$/);
 assert.equal(process.version,'v22.16.0');
 const out=resolve(process.env.RUNNER_TEMP,'bridge-output');await fs.mkdir(out);
 const work=resolve(process.env.RUNNER_TEMP,'bridge-work');await fs.mkdir(work);
@@ -18,7 +18,7 @@ const files=manifest.files;assert.ok(Array.isArray(files)&&files.length>=1&&file
 let size=0;const seen=new Set(),rows=[];
 for(const f of files){
  assert.match(f.name,/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,80}$/);
- assert.ok(!seen.has(f.name));seen.add(f.name);
+ assert.ok(!seen.has(f.name)&&!['receipt.json','events.jsonl','runner-patched.txt'].includes(f.name));seen.add(f.name);
  assert.ok(Number.isSafeInteger(f.size)&&f.size>0&&f.size<=1048576);
  size+=f.size;assert.ok(size<=4194304);assert.match(f.sha256,/^[a-f0-9]{64}$/);
  const b=execFileSync('git',['show',manifest.source+':bridge/input/'+manifest.input_id+'/'+f.name],{maxBuffer:2097152});
