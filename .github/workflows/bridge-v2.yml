@@ -1,0 +1,58 @@
+name: Bridge v2 qualification
+on:
+  push:
+    paths:
+      - 'bridge/v2/jobs/**/manifest.json'
+permissions: {}
+jobs:
+  execute:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      job: ${{ steps.run.outputs.job }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: run
+        shell: bash
+        run: |
+          set -euo pipefail
+          job=$(git diff --name-only HEAD^ HEAD -- 'bridge/v2/jobs/*/manifest.json' | sed -n 's|^bridge/v2/jobs/\([a-z0-9-]*\)/manifest.json$|\1|p')
+          [[ "$job" =~ ^[a-z0-9-]{1,60}$ ]]
+          echo "job=$job" >> "$GITHUB_OUTPUT"
+          test "$(node --version)" = v24.22.3
+          BRIDGE_JOB="$job" node bridge/remote-runner-v2.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bridge-output
+          path: ${{ runner.temp }}/bridge-output/
+          if-no-files-found: error
+  publish:
+    needs: execute
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bridge-output
+          path: ${{ runner.temp }}/bridge-download
+      - shell: bash
+        env:
+          BRIDGE_JOB: ${{ needs.execute.outputs.job }}
+        run: |
+          set -euo pipefail
+          node bridge/publish-v2.mjs
+          git config user.name bridge-publisher
+          git config user.email bridge-publisher@users.noreply.github.com
+          git add "bridge/v2/results/$BRIDGE_JOB"
+          git commit -m "Bridge v2 result $BRIDGE_JOB"
+          git push origin "HEAD:refs/heads/bridge-v2-result-$BRIDGE_JOB"
