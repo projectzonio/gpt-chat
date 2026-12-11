@@ -1,0 +1,10 @@
+// Run inside the approved connector JS execution host; writes synthetic unreferenced Git objects only.
+await (async function probe(){
+ const repo="projectzonio/gpt-chat",alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",rows=[],entries=[];let calls=0;
+ function b64(a){let s="";for(let i=0;i<a.length;i+=3){let x=(a[i]<<16)|((a[i+1]||0)<<8)|(a[i+2]||0);s+=alphabet[x>>18]+alphabet[(x>>12)&63]+(i+1<a.length?alphabet[(x>>6)&63]:"=")+(i+2<a.length?alphabet[x&63]:"=")}return s}
+ const head=JSON.parse((await tools.mcp__GitHub__fetch({url:`https://api.github.com/repos/${repo}/branches/main`})).result.content).commit;calls++;
+ for(let n of [1024,102400,1048576]){let value=b64(Array.from({length:n},(_,i)=>(i*31+17)&255)),t=Date.now();let w=await tools.mcp__GitHub__create_blob({repository_full_name:repo,content:value,encoding:"base64"});calls++;let path=`bridge/synthetic-probe/${n}.bin`;entries.push({path,mode:"100644",type:"blob",sha:w.result.sha});rows.push({n,path,blob:w.result.sha,write_ms:Date.now()-t,value})}
+ let t=Date.now(),tree=await tools.mcp__GitHub__create_tree({repository_full_name:repo,base_tree_sha:head.commit.tree.sha,tree_elements:entries});calls++;let tree_ms=Date.now()-t;t=Date.now();let c=await tools.mcp__GitHub__create_commit({repository_full_name:repo,parent_sha:head.sha,tree_sha:tree.result.sha,message:"Unreferenced binary bridge probe"});calls++;let commit_ms=Date.now()-t;
+ for(let row of rows){let t=Date.now(),r=await tools.mcp__GitHub__fetch_file({repository_full_name:repo,ref:c.result.sha,path:row.path,encoding:"base64"});calls++;row.read_ms=Date.now()-t;row.exact=r.result.sha===row.blob&&r.result.content.replace(/\s/g,"")===row.value;delete row.value;if(!row.exact)throw Error("integrity")}
+ let out=JSON.stringify({scope:"GitHub-V8 binary only",calls,tree_ms,commit_ms,commit:c.result.sha,ref_updated:false,rows,fixture_payload_model_bytes:0,clock:"Date.now"});text(out);text({serialized_receipt_utf8_bytes:out.length,excludes_tool_wrapper:true});
+})();
