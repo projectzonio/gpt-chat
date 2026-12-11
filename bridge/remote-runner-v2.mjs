@@ -30,7 +30,7 @@ for(const f of files){
  rows.push({name:f.name,input_size:b.length,output_size:result.length,input_sha256:hash(b),output_sha256:hash(result)});
 }
 const lock=JSON.parse(await fs.readFile('bridge/runtime-lock.json','utf8'));
-assert.equal(lock.commit,'f6410573accad3329c39e1d4c36b51f86721a626');
+assert.equal(lock.commit,'70778cb43c3b4fa2efcbb0f031fe077f4490965b');
 await bootstrap(lock,join(work,'pinned'),f=>execFileSync('git',['show',lock.commit+':'+f.path],{maxBuffer:2097152}));
 const preflight=spawnSync(process.execPath,[join(work,'pinned/runtime/orch-007/preflight.cjs')],{encoding:'utf8',timeout:30000,maxBuffer:1048576});assert.equal(preflight.status,0,preflight.stderr);const regression=JSON.parse(preflight.stdout);assert.equal(regression.node,process.version);
 const root=join(work,'fixture');await fs.mkdir(root);
