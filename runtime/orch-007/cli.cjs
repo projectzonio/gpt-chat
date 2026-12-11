@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),readline=require('node:readline'),{runner,hash}=require('./runner.cjs');
 const config=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-if(process.version!=='v22.16.0')throw Error('runtime mismatch');
+if(process.version!=='v24.22.3')throw Error('runtime mismatch');
 if(config.runner_sha256!==hash(fs.readFileSync(require.resolve('./runner.cjs'))))throw Error('runner mismatch');
 if(!/^[a-f0-9]{64}$/.test(config.expected_source_hash??''))throw Error('source pin required');
 if(hash('abc')!=='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')throw Error('hash mismatch');
