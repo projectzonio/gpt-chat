@@ -1,5 +1,8 @@
 name: G pinned Node runtime artifact
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
   push:
     paths:
       - '.github/workflows/g-node-runtime-artifact.yml'
@@ -10,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.22.3'
           check-latest: false
@@ -26,6 +29,7 @@ jobs:
           cp -- "$(node -p 'process.execPath')" "$RUNNER_TEMP/g-node-runtime/node"
           cd "$RUNNER_TEMP/g-node-runtime"
           ./node --version | tee version.txt
+          printf '%s  node\n' 'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01' | sha256sum -c -
           sha256sum node | tee SHA256SUMS
           ldd node | tee ldd.txt
           printf '%s\n' "$GITHUB_SHA" > source-commit.txt
@@ -34,4 +38,4 @@ jobs:
           name: g-node-24-22-3-linux-x64
           path: ${{ runner.temp }}/g-node-runtime/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
